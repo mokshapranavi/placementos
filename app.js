@@ -3,7 +3,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 // 1. Create a free Supabase project.
 // 2. Paste your Project URL and anon/public key below.
 // Never put a service_role key in this website.
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_URL = "https://bhljipratpiibqxtuwbx.supabase.co";
 const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
 
 const $ = (id) => document.getElementById(id);
