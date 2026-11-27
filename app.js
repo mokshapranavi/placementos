@@ -4,7 +4,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 // 2. Paste your Project URL and anon/public key below.
 // Never put a service_role key in this website.
 const SUPABASE_URL = "https://bhljipratpiibqxtuwbx.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_ANON_KEY = "sb_publishable_eJyZPKtUHi809pNLELa0SA_MWXNps9q";
 
 const $ = (id) => document.getElementById(id);
 const authScreen = $("auth-screen"), app = $("app");
