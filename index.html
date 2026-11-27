@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101827" />
+  <title>PlacementOS · Bengaluru Job Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="auth-screen" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand-mark">P</div>
+      <p class="eyebrow">YOUR CAREER, IN MOTION</p>
+      <h1>Placement<span>OS</span></h1>
+      <p class="muted">Your personal command centre for landing a Bengaluru tech role.</p>
+      <div class="auth-tabs">
+        <button id="login-tab" class="tab active">Sign in</button>
+        <button id="signup-tab" class="tab">Create account</button>
+      </div>
+      <form id="auth-form">
+        <label>Email address</label>
+        <input id="auth-email" type="email" placeholder="you@example.com" required autocomplete="email">
+        <label>Password</label>
+        <input id="auth-password" type="password" placeholder="At least 8 characters" minlength="8" required autocomplete="current-password">
+        <button class="btn primary full" id="auth-submit" type="submit">Sign in</button>
+      </form>
+      <p id="auth-message" class="message" aria-live="polite"></p>
+      <p class="tiny muted">Your tracker is private to your account and saved online.</p>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark small-mark">P</div><div><b>PlacementOS</b><small>CAREER TRACKER</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-item active" data-view="overview"><span>◫</span> Overview</button>
+        <button class="nav-item" data-view="daily"><span>☑</span> Daily plan</button>
+        <button class="nav-item" data-view="roadmap"><span>▤</span> Roadmap</button>
+        <button class="nav-item" data-view="applications"><span>↗</span> Applications</button>
+        <button class="nav-item" data-view="goals"><span>◎</span> Weekly goals</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sync-card"><span class="sync-dot"></span><div><b>Cloud sync enabled</b><small>Your changes save online</small></div></div>
+        <button id="logout" class="nav-item logout"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow" id="today-label">YOUR PLACEMENT JOURNEY</p><h2 id="page-title">Overview</h2></div>
+        <div class="top-actions"><span class="cloud-status" id="save-status">● Synced</span><div class="avatar" id="user-avatar">P</div></div>
+      </header>
+
+      <section id="view-overview" class="view">
+        <div class="hero">
+          <div><p class="eyebrow light">THE NEXT CHAPTER STARTS HERE</p><h1>Make your next move<br><em>count.</em></h1><p>One focused day at a time. Track your preparation, applications and progress towards your next opportunity.</p><button class="btn light-btn" data-jump="daily">Continue today's plan <span>→</span></button></div>
+          <div class="hero-target"><span>YOUR TARGET</span><strong>₹10<span>+</span></strong><small>LPA · BENGALURU</small><div class="target-line"><i></i></div><small>GOAL: DECEMBER 2026</small></div>
+          <div class="hero-orb"></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Applications sent</span><span class="stat-icon">↗</span></div><strong id="stat-apps">0</strong><small>Tracked opportunities</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Interview stages</span><span class="stat-icon">✳</span></div><strong id="stat-interviews">0</strong><small>Interview / HR round</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Today's progress</span><span class="stat-icon">✓</span></div><strong id="stat-today">0%</strong><small>Daily checklist completed</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Topics completed</span><span class="stat-icon">▤</span></div><strong id="stat-topics">0</strong><small>Across your roadmap</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="card"><div class="section-head"><div><p class="eyebrow">TODAY</p><h3>Daily momentum</h3></div><button class="text-btn" data-jump="daily">View plan →</button></div><div class="progress-row"><div class="progress-ring" id="progress-ring"><b id="ring-value">0%</b></div><div><b id="daily-summary">A fresh start.</b><p class="muted" id="daily-sub">Complete your daily tasks to build momentum.</p></div></div><div id="overview-tasks" class="mini-tasks"></div></article>
+          <article class="card"><div class="section-head"><div><p class="eyebrow">APPLICATION PIPELINE</p><h3>Where things stand</h3></div><button class="text-btn" data-jump="applications">Manage →</button></div><div id="pipeline" class="pipeline"></div></article>
+        </div>
+        <article class="card"><div class="section-head"><div><p class="eyebrow">THIS WEEK</p><h3>Execution scorecard</h3></div><button class="text-btn" data-jump="goals">Update goals →</button></div><div id="overview-goals" class="goal-bars"></div></article>
+      </section>
+
+      <section id="view-daily" class="view hidden">
+        <div class="intro-row"><div><p class="eyebrow">CONSISTENCY OVER INTENSITY</p><h3>Today's checklist</h3><p class="muted">A six-hour structure to keep your preparation balanced.</p></div><div class="date-chip" id="date-chip"></div></div>
+        <div class="card"><div class="section-head"><h3>Your focus blocks</h3><span class="counter" id="task-count">0 / 6 complete</span></div><div class="wide-progress"><i id="daily-progress"></i></div><div id="daily-list" class="task-list"></div><form id="add-task-form" class="inline-form"><input id="new-task" placeholder="Add a custom task…" maxlength="120"><button class="btn primary">Add task</button></form><button id="reset-day" class="btn subtle">Reset today's checklist</button></div>
+        <div class="note-card"><b>Suggested routine</b><div class="routine-grid"><span>DSA + Java <b>2 hrs</b></span><span>Core CS <b>1 hr</b></span><span>Backend / full stack <b>1 hr</b></span><span>Applications + referrals <b>1 hr</b></span><span>Projects + interview prep <b>1 hr</b></span></div></div>
+      </section>
+
+      <section id="view-roadmap" class="view hidden">
+        <div class="intro-row"><div><p class="eyebrow">FIVE-WEEK SPRINT</p><h3>Preparation roadmap</h3><p class="muted">Track the fundamentals and interview skills that matter.</p></div></div>
+        <div id="roadmap-list" class="roadmap-list"></div>
+      </section>
+
+      <section id="view-applications" class="view hidden">
+        <div class="intro-row"><div><p class="eyebrow">YOUR OPPORTUNITY PIPELINE</p><h3>Job applications</h3><p class="muted">Keep every role, follow-up and interview in one place.</p></div><button class="btn primary" id="new-application">＋ Add application</button></div>
+        <div class="stats-strip"><span><b id="job-total">0</b> total</span><span><b id="job-active">0</b> active</span><span><b id="job-offers">0</b> offers</span></div>
+        <div class="card"><div class="filter-row"><input id="job-search" placeholder="Search company or role…"><select id="job-filter"><option value="">All statuses</option><option>Saved</option><option>Applied</option><option>Assessment</option><option>Interview</option><option>HR Round</option><option>Offer Received</option><option>Rejected</option><option>Withdrawn</option></select></div><div id="job-list" class="job-list"></div><div id="empty-jobs" class="empty-state"><div>↗</div><b>Your next opportunity starts here.</b><p>Add your first application to start tracking your pipeline.</p></div></div>
+      </section>
+
+      <section id="view-goals" class="view hidden">
+        <div class="intro-row"><div><p class="eyebrow">SMALL WINS ADD UP</p><h3>Weekly goals</h3><p class="muted">Set a target, record your actuals and review your progress.</p></div></div>
+        <div class="card"><div class="section-head"><h3>Weekly scorecard</h3><span class="counter">Your targets</span></div><div id="goals-list" class="goals-list"></div><button id="save-goals" class="btn primary">Save weekly progress</button></div>
+        <div class="card review-card"><p class="eyebrow">WEEKLY REFLECTION</p><h3>Review your week</h3><label>What went well?</label><textarea id="review-good" placeholder="Wins, concepts mastered, applications sent…"></textarea><label>What needs improvement?</label><textarea id="review-improve" placeholder="Topics to revisit, interview gaps…"></textarea><label>Next week's priority</label><textarea id="review-next" placeholder="Your most important focus…"></textarea><button id="save-review" class="btn primary">Save reflection</button></div>
+      </section>
+      <footer>PLACEMENTOS <span>·</span> PRIVATE CLOUD-SYNCED WORKSPACE</footer>
+    </main>
+  </div>
+
+  <dialog id="job-dialog" class="modal"><form id="job-form" method="dialog"><div class="modal-head"><div><p class="eyebrow">OPPORTUNITY DETAILS</p><h3 id="modal-title">Add application</h3></div><button type="button" class="close-btn" id="close-modal">×</button></div><input type="hidden" id="edit-id"><div class="form-grid"><div><label>Company *</label><input id="job-company" required maxlength="100" placeholder="e.g. Rubrik"></div><div><label>Job title *</label><input id="job-role" required maxlength="120" placeholder="Software Engineer"></div><div><label>Job ID</label><input id="job-id" placeholder="Optional"></div><div><label>Application date</label><input id="job-date" type="date"></div><div><label>Status</label><select id="job-status"><option>Saved</option><option>Applied</option><option>Assessment</option><option>Interview</option><option>HR Round</option><option>Offer Received</option><option>Rejected</option><option>Withdrawn</option></select></div><div><label>Job link</label><input id="job-link" type="url" placeholder="https://…"></div></div><div class="modal-actions"><button type="button" class="btn subtle" id="cancel-job">Cancel</button><button type="submit" class="btn primary">Save application</button></div></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
